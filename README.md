@@ -69,10 +69,12 @@ RV32IMC yang sama di-flash via `espflash flash --port COM3 --chip esp32c3
 board menunjukkan cold boot + 2 alert TCMP (88 byte, CRC ok) + `SLEEP_UNTIL`
 (marker `0x54415245`); USB PnP merekam COM3 hilang 1,886 detik lalu muncul
 kembali (RTC-timer wake). Emulator bukan pengganti bukti hardware — klaim
-hardware verified bersumber dari board. UART post-wake di board tidak
-tertangkap (membuka COM3 memicu reset USB), jadi jalur itu hanya dibuktikan
-di emulator. Lihat [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md)
-untuk detail hasil, keterbatasan, dan rekomendasi.
+hardware verified bersumber dari board. RTC wake pasca-board juga **directly verified** lewat UART: skrip
+`scripts/verify_com3_wake.py` di repo `tar-runtime` membuka COM3 tanpa
+memicu reset (DTR/RTS disabled), lalu menangkap `wake heartbeat 1/25..25/25`
+dan `idle after wake` setelah USB re-enumerasi. Lihat
+[laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md) untuk detail
+hasil, keterbatasan, dan rekomendasi.
 
 ## Lisensi
 

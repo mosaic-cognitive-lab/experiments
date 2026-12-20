@@ -63,11 +63,16 @@ Firmware di-build untuk RV32IMC (`cargo build --release ... --features firmware
 --target riscv32imc-unknown-none-elf`) dan image 4 MiB dijalankan di ESP-EMU
 v1.5.0 (`http://localhost:8001/`, chip `esp32c3`): firmware boot dan
 menghasilkan UART trace jalur RTC-wake (bukan cold-boot POWERON). COM3 board
-fisik tidak di-flash ulang; membuka port COM3 memicu reset USB. **Eksekusi
-emulator bukan verifikasi hardware ESP32-C3** — pengujian board fisik (flash,
-UART board, siklus deep-sleep) tetap pekerjaan tersendiri dan belum selesai.
-Lihat [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md) untuk detail
-hasil, keterbatasan, dan rekomendasi.
+**Hardware verified di board fisik ESP32-C3 / COM3** (2026-12-21): ELF
+RV32IMC yang sama di-flash via `espflash flash --port COM3 --chip esp32c3
+--non-interactive --monitor` (chip rev v0.4, MAC `9c:13:9e:74:89:cc`). UART
+board menunjukkan cold boot + 2 alert TCMP (88 byte, CRC ok) + `SLEEP_UNTIL`
+(marker `0x54415245`); USB PnP merekam COM3 hilang 1,886 detik lalu muncul
+kembali (RTC-timer wake). Emulator bukan pengganti bukti hardware — klaim
+hardware verified bersumber dari board. UART post-wake di board tidak
+tertangkap (membuka COM3 memicu reset USB), jadi jalur itu hanya dibuktikan
+di emulator. Lihat [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md)
+untuk detail hasil, keterbatasan, dan rekomendasi.
 
 ## Lisensi
 

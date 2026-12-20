@@ -50,11 +50,18 @@ salinan tes integrasi Rust; sumber kanonis serta implementasinya ada di branch
 [`fase-3b-tgm-design`](https://github.com/mosaic-cognitive-lab/tar-runtime/tree/fase-3b-tgm-design)
 repo `tar-runtime`, pada commit `1e4ebaa5e98af9eb020efcac122a773580ab7700`.
 
-Hasil host: **70 tes workspace lulus**, termasuk 6 tes TGM Phase 3B;
+ADR-021 kini **Accepted** ([ADR-021](https://github.com/mosaic-cognitive-lab/ecosystem/blob/fase-3b-tgm-design/docs/ADR-021-goal-failure-and-recovery.md), commit `a18ba49d369d151365a7a55f9173f8d0304db1f1`).
+
+Hasil host: **67 tes workspace lulus, 0 gagal** (61 baseline + 6 tes TGM Phase
+3B); angka 70 pada laporan awal adalah kekeliruan hitung, sudah dikoreksi.
 `cargo check --workspace` lulus. Tidak ada perubahan production code atau ADR.
-Target embedded `riscv32imc-unknown-none-elf` belum diuji karena target tersebut
-tidak terpasang saat eksperimen. Lihat [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md)
-untuk detail hasil, keterbatasan, dan rekomendasi.
+
+Validasi lanjutan (2026-12-21) pada commit yang sama: target embedded
+`riscv32imc-unknown-none-elf` sudah terpasang dan lolos `cargo check -p
+tar-control` serta `cargo check -p tar-edge-c3` untuk target tersebut
+(cross-compilation, bukan eksekusi board/emulator). Lihat
+[laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md) untuk detail hasil,
+keterbatasan, dan rekomendasi.
 
 ## Lisensi
 

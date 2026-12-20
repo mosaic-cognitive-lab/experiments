@@ -41,6 +41,21 @@ Detail tabel dan metodologi: [`tnr_tnm/results.md`](tnr_tnm/results.md), [`tnr_t
 - Footprint adalah ukuran logis model, bukan RSS proses Python.
 - Tidak ada training gradien, dataset eksternal, klaim state-of-the-art, jaringan, atau perubahan pada `tar-core`/firmware.
 
+## Eksperimen Terbaru: TGM Phase 3B
+
+Eksperimen terisolasi TGM Phase 3B untuk semantik lifecycle kegagalan dari
+rekomendasi ADR-021 (A2 + B1 + C1 + D1 + E1) sekarang tersedia di
+[`tgm_phase3b/`](tgm_phase3b/). Direktori tersebut menyimpan laporan hasil dan
+salinan tes integrasi Rust; sumber kanonis serta implementasinya ada di branch
+[`fase-3b-tgm-design`](https://github.com/mosaic-cognitive-lab/tar-runtime/tree/fase-3b-tgm-design)
+repo `tar-runtime`, pada commit `1e4ebaa5e98af9eb020efcac122a773580ab7700`.
+
+Hasil host: **70 tes workspace lulus**, termasuk 6 tes TGM Phase 3B;
+`cargo check --workspace` lulus. Tidak ada perubahan production code atau ADR.
+Target embedded `riscv32imc-unknown-none-elf` belum diuji karena target tersebut
+tidak terpasang saat eksperimen. Lihat [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md)
+untuk detail hasil, keterbatasan, dan rekomendasi.
+
 ## Lisensi
 
 Apache License 2.0 - lihat [`LICENSE`](LICENSE).

@@ -79,8 +79,8 @@ Hasil terukur (ringkas; detail di [`results.md`](results.md) dan [`results.json`
 
 ## Footprint
 
-- TNR: `slots * dim * 4` byte matriks + `slots` byte gate + `slots` byte occupancy
-  (contoh 4 x 32 = 532 byte).
+- TNR: `slots * dim * 4` byte matriks float32 + `slots * 4` byte gate float32 +
+  `slots * 1` byte occupancy bool (contoh 4 x 32 = 512 + 16 + 4 = 532 byte).
 - TNM: `entries * 8` byte logis (id token 4 + bobot float32 4). Overhead dict
   interpreter Python tidak dihitung. `dense_bytes = vocab * vocab * 4` dipakai
   sebagai pembanding.

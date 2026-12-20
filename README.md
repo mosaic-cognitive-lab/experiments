@@ -58,8 +58,12 @@ Hasil host: **67 tes workspace lulus, 0 gagal** (61 baseline + 6 tes TGM Phase
 
 Validasi lanjutan (2026-12-21) pada commit yang sama: target embedded
 `riscv32imc-unknown-none-elf` sudah terpasang dan lolos `cargo check -p
-tar-control` serta `cargo check -p tar-edge-c3` untuk target tersebut
-(cross-compilation, bukan eksekusi board/emulator). Lihat
+tar-control` serta `cargo check -p tar-edge-c3` untuk target tersebut.
+Firmware di-build untuk RV32IMC (`cargo build --release ... --features firmware
+--target riscv32imc-unknown-none-elf`) dan image 4 MiB dijalankan di ESP-EMU
+v1.5.0 (`http://localhost:8001/`, chip `esp32c3`): firmware boot dan
+menghasilkan UART trace jalur RTC-wake (bukan cold-boot POWERON). COM3 board
+fisik tidak di-flash ulang; membuka port COM3 memicu reset USB. Lihat
 [laporan Phase 3B](tgm_phase3b/PHASE-3B-EXPERIMENT-REPORT.md) untuk detail hasil,
 keterbatasan, dan rekomendasi.
 

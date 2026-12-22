@@ -91,7 +91,8 @@ Hasil terukur (ringkas; detail di [`results.md`](results.md) dan [`results.json`
 - `tnm.py` — `TNMNetwork`, `tnm_prediction_task`, `tnm_forgetting_task`.
 - `run_experiments.py` — CLI + ringkasan JSON/Markdown.
 - `tests/` - 30 tes `unittest` (model, task, determinisme, CLI).
-- `results.json`, `results.md` - hasil terukur yang di-commit.
+- `results.json`, `results.md` - hasil terukur yang di-commit. `results.json` adalah keluaran normatif yang dibandingkan byte-level oleh tes determinisme; `results.md` adalah render turunan — uji byte-equality untuk `results.md` belum ada (MF-2B-02, backlog terbuka).
+- Properti `tnr-gate-invariant` dan `tnm-decay-transition` sudah di-retire dari ledger aktif `tar-runtime` (ADR-018); validasi berjalan lewat 30 tes `unittest` di `tests/`, bukan lewat `test_run_all_contains_expected_sections` (smoke test runner seed 0/1).
 
 Status Fase 2B dan self-review (tanpa judge kedua):
 [STATUS-PHASE-2B.md](https://github.com/mosaic-cognitive-lab/ecosystem/blob/main/docs/STATUS-PHASE-2B.md),

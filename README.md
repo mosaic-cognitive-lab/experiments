@@ -37,7 +37,8 @@ Detail tabel dan metodologi: [`tnr_tnm/results.md`](tnr_tnm/results.md), [`tnr_t
 
 ## Verifikasi & Batas
 
-- **30 tes `unittest` lulus**; dua properti sampled Python tercatat di ledger repo `tar-runtime`: `tnr-gate-invariant` (`tnr.py`) dan `tnm-decay-transition` (`tnm.py`), masing-masing membunuh 1/1 mutasi tertanam. Lihat [`verify/README.md`](https://github.com/mosaic-cognitive-lab/tar-runtime/blob/main/verify/README.md).
+- **30 tes `unittest` lulus** (`python -m unittest discover -s tnr_tnm/tests`) — mencakup model, task, determinisme, dan CLI.
+- Dua properti sampled Python Fase 2B (`tnr-gate-invariant`, `tnm-decay-transition`) **telah di-retire** dari ledger aktif repo `tar-runtime` karena kode pindah ke repo ini (ADR-018); bukti mutasi aslinya tetap di `verify/history.tsv` dan diringkas di [`verify/README.md`](https://github.com/mosaic-cognitive-lab/tar-runtime/blob/main/verify/README.md). Validasi saat ini adalah 30 tes `unittest` di `tnr_tnm/tests/` (mis. `test_gate_protects_against_distractor`, `test_decay_prunes_and_keeps_prediction_until_pruned`). `test_run_all_contains_expected_sections` adalah smoke test runner dengan seed 0 dan 1, **bukan** uji properti ledger.
 - Footprint adalah ukuran logis model, bukan RSS proses Python.
 - Tidak ada training gradien, dataset eksternal, klaim state-of-the-art, jaringan, atau perubahan pada `tar-core`/firmware.
 
